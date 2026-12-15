@@ -11,6 +11,7 @@ a{color:inherit;text-decoration:none}.w{max-width:1184px;margin:auto;padding-inl
 @media (max-width:640px){section{padding-top:104px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .thumb{position:relative;overflow:hidden}.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.thumb .play{position:relative;z-index:1}.thumb.has .tn{display:none}
+.fallback{display:none}
 </style></head><body>
 <style>
 nav{position:sticky;top:0;z-index:9;background:rgba(2,6,17,.92);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:12px 24px;font-size:14px}
@@ -21,10 +22,11 @@ nav b{font-size:18px}nav b::before{content:"";display:inline-block;width:13px;he
 .hero{position:relative;min-height:min(86vh,760px);display:flex;flex-direction:column;justify-content:flex-end}.shade{position:relative;padding:160px 0 56px;background:linear-gradient(transparent,var(--bg))}.pill{display:inline-block;background:var(--red);padding:8px 12px;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}.win{border:1px solid var(--line);background:var(--panel)}.bar{display:flex;justify-content:space-between;padding:10px 14px;font:12px var(--mono);letter-spacing:.14em;color:var(--mu);border-bottom:1px solid var(--line)}
 .reel{position:absolute;inset:0;background:#06173f}.reel video{width:100%;height:100%;object-fit:cover;display:block}
 .fallback{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;padding:16px;background:radial-gradient(circle at 60% 35%,#12337a,#020611 75%);color:var(--mu);justify-content:flex-start;padding-top:120px}.fallback[hidden]{display:none}
+#pp{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:2;font-family:inherit;cursor:pointer}#pp[hidden]{display:none}
 h1{font-size:clamp(32px,5vw,56px);line-height:1.12;margin:24px 0 32px;max-width:850px}h1 em{font-style:normal;color:var(--hi)}.row{display:flex;flex-wrap:wrap;gap:12px}
 </style>
 <nav><b>VINICIUS</b><div class="links"><a href="#work">Projects</a><a href="#shorts">Shorts</a><a href="#cases">Clients</a><a href="#about">Profile</a><a href="#contact">Contact</a></div><a class="btn red" href="#contact">Get started</a><span id="bar"></span></nav>
-<header class="hero"><div class="reel"><video id="reel" src="showreel.mp4" autoplay muted loop playsinline></video><div class="fallback" id="fb"></div></div>
+<header class="hero"><div class="reel"><video id="reel" poster="poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><button class="btn red" id="pp" type="button" hidden>▶ Play showreel</button><div class="fallback" id="fb"></div></div>
 <div class="shade"><div class="w"><span class="pill">Video editor · Gaming</span><h1>Video editor for content creators, <em>built to keep people watching.</em></h1>
 <div class="row"><a class="btn red" href="#work">View work</a><a class="btn" href="#contact">Contact</a></div></div></div></header>
 <style>
@@ -83,7 +85,15 @@ if('IntersectionObserver' in window){
 $('[data-n="60"]')[0].textContent='60M+';
 $('[role=tab]').forEach(b=>b.onclick=()=>{$('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));$('.pane').forEach(p=>p.hidden=p.id!==b.dataset.p)});
 const v=document.getElementById('reel'),fb=document.getElementById('fb');
-v.addEventListener('loadeddata',()=>fb.hidden=true);if(v.readyState>1)fb.hidden=true;
+const pp=document.getElementById('pp');
+const start=()=>{v.muted=true;const p=v.play();if(p)p.then(()=>pp.hidden=true).catch(e=>{if(e.name==='NotAllowedError')pp.hidden=false})};
+v.addEventListener('playing',()=>{fb.hidden=true;pp.hidden=true});v.addEventListener('loadedmetadata',()=>fb.hidden=true);
+const small=matchMedia('(max-width:760px)').matches;
+v.addEventListener('error',()=>{if(v.src.includes('mobile')){v.src='showreel.mp4';start()}});
+v.defaultMuted=true;v.muted=true;v.src=small?'showreel-mobile.mp4':'showreel.mp4';start();
+pp.onclick=start;
+addEventListener('touchstart',()=>{if(v.paused&&!document.querySelector('#player[open]'))start()},{passive:true,once:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.querySelector('#player[open]'))start()});
 addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.width=100*h.scrollTop/(h.scrollHeight-h.clientHeight)+'%'},{passive:true});
 document.getElementById('f').onsubmit=e=>{e.preventDefault();const g=i=>document.getElementById(i).value,s=document.getElementById('st');const msg=`Hi Vinicius, I'm ${g('n')}. ${g('t')}: ${g('m')}`;const no=()=>s.textContent='Could not copy. Email contact@vinyedits.com';navigator.clipboard?navigator.clipboard.writeText(msg).then(()=>s.textContent='Copied. Paste it into an email or DM.',no):no()};
 const pl=document.getElementById('player'),sc=document.getElementById('screen');
