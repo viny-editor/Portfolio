@@ -1,10 +1,10 @@
-# Portfolio · Vinicius (versão animada)
+# Portfolio · Vinicius (esboço dinâmico)
 
-Site estático: `index.html` + vídeos e imagens na mesma pasta. Sem build.
+Esboço do portfolio com rolagem dinâmica (GSAP + Lenis). Site estático: `index.html` + `assets/showreel.mp4`.
 
-## Publicar no GitHub Pages
-1. Crie um repositório e suba **o conteúdo desta pasta** (o `index.html` precisa ficar na raiz).
-2. Settings → Pages → Source: `Deploy from a branch` → `main` / `(root)`.
+## Ver online (GitHub Pages)
+1. Suba esta pasta para um repositório.
+2. Settings → Pages → Source: `Deploy from a branch` → Branch: `main` / `(root)`.
 3. Abra `https://SEU-USUARIO.github.io/NOME-DO-REPO/`.
 
-Arquivos: `index.html`, `foto.jpg`, `poster.jpg`, `showreel.mp4` (desktop), `showreel-mobile.mp4` (celular).
+Os vídeos só tocam no site publicado (ou em `http://localhost`), não abrindo o arquivo direto do disco.
