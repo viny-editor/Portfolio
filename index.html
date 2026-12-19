@@ -25,13 +25,13 @@ nav b{font-size:18px}nav b::before{content:"";display:inline-block;width:13px;he
 h1{font-size:clamp(27px,4.1vw,46px);line-height:1.14;margin:20px 0 28px;max-width:760px}h1 em{font-style:normal;color:var(--hi)}.row{display:flex;flex-wrap:wrap;gap:12px}
 </style>
 <nav><b>VINICIUS</b><div class="links"><a href="#work">GTA 6</a><a href="#minecraft">Minecraft</a><a href="#cases">Clients</a><a href="#about">Profile</a><a href="#contact">Contact</a></div><a class="btn red" href="#contact">Request quote</a><span id="bar"></span></nav>
-<header class="hero"><div class="reel"><video id="reel" poster="poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><button class="btn red" id="pp" type="button" hidden>▶ Play showreel</button><div class="fallback" id="fb"></div></div>
+<header class="hero"><div class="reel"><video id="reel" poster="poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><script>document.getElementById('reel').src=matchMedia('(max-width:760px)').matches?'showreel-mobile.mp4':'showreel.mp4'</script><button class="btn red" id="pp" type="button" hidden>▶ Play showreel</button><div class="fallback" id="fb"></div></div>
 <div class="shade"><div class="w"><span class="pill">Video editor · Gaming</span><h1>Video editor for content creators, <em>built to keep people watching.</em></h1>
 <div class="row"><a class="btn red" href="#work">View work</a><a class="btn" href="#contact">Contact</a></div></div></div></header>
 <style>
 h3.sh{font:600 14px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--hi);margin:96px 0 32px}
 h2{font-size:28px;font-weight:500;margin-bottom:48px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:72px 32px}.grid.s{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:72px 32px}.grid.s{grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px}@media (max-width:640px){.grid.s{gap:40px 10px}.grid.s .card h3{font-size:13px;margin:12px 0 4px}.grid.s .card p,.grid.s .watch{font-size:10px}}
 .card{display:block}.card:hover h3{color:var(--hi)}.card:hover .play{transform:scale(1.15)}
 .thumb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;aspect-ratio:16/9;background:radial-gradient(circle at 70% 20%,#1b4db8,#06173f 55%,#020611);padding:20px;text-align:center}.short .thumb{aspect-ratio:2/3;padding:0}.short .thumb img{inset:auto;left:50%;top:50%;width:316%;height:auto;max-width:none;transform:translate(-50%,-50%)}
 .play{width:54px;height:54px;background:var(--red);display:grid;place-items:center;transition:.25s}.tn{font-weight:700;font-size:15px;text-transform:uppercase}
