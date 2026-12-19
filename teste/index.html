@@ -513,7 +513,7 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
   // tela de loading rápida até o showreel carregar
   lenis.stop();
   const intro = gsap.timeline({ paused: true, onComplete: () => lenis.start() });
-  intro.from('.bgvid', { scale: 1.12, duration: 1.6, ease: 'expo.out' }, 0)
+  intro.from('.bgvid', { scale: 1.08, duration: 2, ease: 'power3.out' }, 0)
     .from('.hero .line > span', { yPercent: 115, duration: 1.1, stagger: .1, ease: 'expo.out' }, .1)
     .from('.hero .tag', { y: 20, opacity: 0, duration: .8, ease: 'power3.out' }, .1)
     .from('nav', { yPercent: -100, duration: .8, ease: 'expo.out' }, .1);
@@ -521,16 +521,23 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
   (function () {
     const ld = document.getElementById('loader'), vid = document.querySelector('.bgvid'), t0 = performance.now();
     let done = false;
+    const buffered = () => { try { return vid.buffered.length ? vid.buffered.end(vid.buffered.length - 1) : 0; } catch (e) { return 0; } };
+    const exit = () => {
+      ld.firstElementChild.style.animation = 'none';
+      gsap.set(ld, { willChange: 'transform', force3D: true });
+      gsap.to(ld, { yPercent: -100, duration: 1.1, ease: 'power3.inOut', onComplete: () => ld.remove() });
+      // texto/vídeo entram só quando a cortina já passou da metade (sem disputar quadros)
+      gsap.delayedCall(.6, () => intro.play());
+    };
     const go = () => {
       if (done) return; done = true;
       const wait = Math.max(0, 500 - (performance.now() - t0));
-      setTimeout(() => {
-        gsap.to(ld, { yPercent: -100, duration: .8, ease: 'expo.inOut', onComplete: () => ld.remove() });
-        intro.delay(.35).play();
-      }, wait);
+      setTimeout(() => (vid.requestVideoFrameCallback ? new Promise(r => { vid.requestVideoFrameCallback(() => r()); setTimeout(r, 600); }) : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(exit))), wait);
     };
-    if (vid.readyState >= 3) go(); else vid.addEventListener('canplay', go, { once: true });
-    setTimeout(go, 3500);
+    // espera ter alguns segundos de vídeo no buffer (ou tudo carregado) para a saída não competir com download/decodificação
+    const check = () => { if (vid.readyState >= 4 || buffered() >= Math.min(4, (vid.duration || 4) - .2)) go(); else if (!done) setTimeout(check, 100); };
+    check();
+    setTimeout(go, 4500);
   })();
 
   // hero: vídeo afasta/escurece e texto sobe ao rolar
