@@ -42,6 +42,7 @@ section{position:relative}
 
 /* hero */
 .hero{height:100vh;min-height:720px;overflow:hidden;display:flex;align-items:flex-end;padding:0 3vw 5vh}
+.reelplay{position:absolute;z-index:5;top:78px;right:3vw;background:#fff;color:#020611;border:0;border-radius:4px;padding:10px 14px;font:700 12px 'IBM Plex Sans';cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}.reelplay[hidden]{display:none}
 .stage{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,17,.45) 0,rgba(2,6,17,.1) 35%,rgba(2,6,17,.55) 65%,rgba(2,6,17,.92) 100%)}
@@ -243,7 +244,7 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
     <li><a href="#about">Profile</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a class="pill mag" href="#contact">Request quote</a>
+  <a class="pill" href="#contact">Request quote</a>
 </nav>
 
 <main id="top">
@@ -253,6 +254,17 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
     <video class="bgvid" autoplay muted loop playsinline preload="auto"></video><script>document.querySelector(".bgvid").src=matchMedia("(max-width:800px)").matches?"assets/showreel-mobile.mp4":"assets/showreel.mp4"</script>
     <div class="shade"></div>
   </div>
+  <button class="reelplay" id="reelplay" type="button" hidden>▶ Play reel</button>
+  <script>
+  (function(){
+    var v=document.querySelector('.bgvid'),b=document.getElementById('reelplay');
+    var show=function(){if(v.paused&&matchMedia('(max-width:800px)').matches)b.hidden=false};
+    v.addEventListener('playing',function(){b.hidden=true});
+    var p=v.play();if(p&&p.catch)p.catch(show);
+    setTimeout(show,2500);
+    b.addEventListener('click',function(){v.muted=true;v.play().then(function(){b.hidden=true}).catch(function(){})});
+  })();
+  </script>
   <div class="hero-copy">
     <span class="tag mono">Video editor · Gaming</span>
     <h1>
@@ -331,7 +343,7 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
 
 <!-- SOBRE (fundo claro) -->
 <section class="about" id="about" data-bg="#ece8df" data-fg="#020611">
-  <div class="photo"><img src="https://vinyedits.com/foto.jpg" alt="Vinicius"></div>
+  <div class="photo"><img src="foto.jpg" alt="Vinicius"></div>
   <div>
     <span class="mono dim">04 — Profile</span>
     <h2 style="margin-top:3vh">I'm Vinicius, a 23-year-old <em>YouTube editor.</em></h2>
