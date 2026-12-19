@@ -109,7 +109,7 @@ pp.onclick=start;
 addEventListener('touchstart',()=>{if(v.paused&&!document.querySelector('#player[open]'))start()},{passive:true,once:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.querySelector('#player[open]'))start()});
 addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.width=100*h.scrollTop/(h.scrollHeight-h.clientHeight)+'%'},{passive:true});
-const ENDPOINT='https://viny-contact.SEU-USUARIO.workers.dev'; // URL do Worker do Cloudflare
+const ENDPOINT='https://viny-contact.viniciusmdrumond.workers.dev'; // URL do Worker do Cloudflare
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();const g=i=>document.getElementById(i).value,st=document.getElementById('st'),sb=document.getElementById('sb');
  const d={name:g('n'),email:g('e'),type:g('t'),message:g('m'),website:g('website')};
  const fallback=()=>{st.textContent='Could not send automatically. Opening your e-mail app instead…';location.href='mailto:contact@vinyedits.com?subject='+encodeURIComponent('Project: '+d.type+' — '+d.name)+'&body='+encodeURIComponent('Name: '+d.name+'\nE-mail: '+d.email+'\n\n'+d.message)};
