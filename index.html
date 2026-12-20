@@ -20,9 +20,6 @@ em,.serif{font-family:var(--serif);font-style:italic;font-weight:400;color:var(-
 .dim{opacity:.6}
 
 /* barra de progresso, cursor, nav */
-.loader{position:fixed;inset:0;z-index:1000;background:var(--red);display:grid;place-items:center;color:#fff;font:700 clamp(40px,9vw,140px)/1 'IBM Plex Sans',sans-serif;letter-spacing:-.04em;text-transform:uppercase}
-.loader span{display:inline-block;animation:ld 1s ease-in-out infinite alternate}
-@keyframes ld{from{opacity:.35}to{opacity:1}}
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:100}
 
 nav{position:fixed;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;padding:14px 3vw;z-index:50;color:#fff;background:rgba(2,6,17,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -231,7 +228,6 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
 </style>
 </head>
 <body>
-<div class="loader" id="loader"><span>Loading</span></div>
 <div class="progress"></div>
 
 <nav>
@@ -254,13 +250,18 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
     <video class="bgvid" autoplay muted loop playsinline preload="auto"></video><script>document.querySelector(".bgvid").src=matchMedia("(max-width:800px)").matches?"assets/showreel-mobile.mp4":"assets/showreel.mp4"</script>
     <div class="shade"></div>
   </div>
-  <button class="reelplay" id="reelplay" type="button" hidden>▶ Play reel</button>
+  <button class="reelplay" id="reelplay" type="button" hidden>Play reel</button>
   <script>
   (function(){
     var v=document.querySelector('.bgvid'),b=document.getElementById('reelplay');
     var show=function(){if(v.paused&&matchMedia('(max-width:800px)').matches)b.hidden=false};
     v.addEventListener('playing',function(){b.hidden=true});
-    var p=v.play();if(p&&p.catch)p.catch(show);
+    v.defaultMuted=true;v.muted=true;
+    var go=function(){if(!v.paused)return;var p=v.play();if(p&&p.catch)p.catch(show)};
+    go();
+    ['loadedmetadata','loadeddata','canplay'].forEach(function(e){v.addEventListener(e,go)});
+    ['touchstart','pointerdown','scroll'].forEach(function(e){addEventListener(e,go,{passive:true,once:true})});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});
     setTimeout(show,2500);
     b.addEventListener('click',function(){v.muted=true;v.play().then(function(){b.hidden=true}).catch(function(){})});
   })();
@@ -531,25 +532,11 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
     .from('nav', { yPercent: -100, duration: .8, ease: 'expo.out' }, .1);
 
   (function () {
-    const ld = document.getElementById('loader'), vid = document.querySelector('.bgvid'), t0 = performance.now();
-    let done = false;
-    const buffered = () => { try { return vid.buffered.length ? vid.buffered.end(vid.buffered.length - 1) : 0; } catch (e) { return 0; } };
-    const exit = () => {
-      ld.firstElementChild.style.animation = 'none';
-      gsap.set(ld, { willChange: 'transform', force3D: true });
-      gsap.to(ld, { yPercent: -100, duration: 1.1, ease: 'power3.inOut', onComplete: () => ld.remove() });
-      // texto/vídeo entram só quando a cortina já passou da metade (sem disputar quadros)
-      gsap.delayedCall(.6, () => intro.play());
-    };
-    const go = () => {
-      if (done) return; done = true;
-      const wait = Math.max(0, 500 - (performance.now() - t0));
-      setTimeout(() => (vid.requestVideoFrameCallback ? new Promise(r => { vid.requestVideoFrameCallback(() => r()); setTimeout(r, 600); }) : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(exit))), wait);
-    };
-    // espera ter alguns segundos de vídeo no buffer (ou tudo carregado) para a saída não competir com download/decodificação
-    const check = () => { if (vid.readyState >= 4 || buffered() >= Math.min(4, (vid.duration || 4) - .2)) go(); else if (!done) setTimeout(check, 100); };
-    check();
-    setTimeout(go, matchMedia("(max-width:800px)").matches ? 2500 : 4500);
+    // sem tela de loading: o texto entra assim que o 1º quadro do vídeo aparece (ou em até 0,8 s)
+    const vid = document.querySelector('.bgvid'); let done = false;
+    const go = () => { if (done) return; done = true; intro.play(); };
+    if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(go);
+    setTimeout(go, 800);
   })();
 
   // hero: vídeo afasta/escurece e texto sobe ao rolar
