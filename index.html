@@ -8,12 +8,14 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vinicius · YouTube Video Editor">
 <meta property="og:description" content="Retention-focused editing for gaming and content creators. 60M+ views on videos I edited.">
-<meta property="og:image" content="https://vinyedits.com/foto.jpg">
+<meta property="og:image" content="https://vinyedits.com/og-card.jpg">
 <meta property="og:url" content="https://vinyedits.com/">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vinicius · YouTube Video Editor">
 <meta name="twitter:description" content="Retention-focused editing for gaming and content creators. 60M+ views on videos I edited.">
-<meta name="twitter:image" content="https://vinyedits.com/foto.jpg">
+<meta name="twitter:image" content="https://vinyedits.com/og-card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -52,7 +54,8 @@ section{position:relative}
 .reelplay{position:absolute;z-index:5;top:78px;right:3vw;background:#fff;color:#020611;border:0;border-radius:4px;padding:10px 14px;font:700 12px 'IBM Plex Sans';cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}.reelplay[hidden]{display:none}
 .stage{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,17,.45) 0,rgba(2,6,17,.1) 35%,rgba(2,6,17,.55) 65%,rgba(2,6,17,.92) 100%)}
+.shade{position:absolute;inset:0;background:rgba(2,6,17,.4)}
+.hero-copy h1,.scrollhint{text-shadow:0 2px 18px rgba(2,6,17,.75)}
 .orb{position:absolute;width:min(34vw,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fb1ff 0,#2f63d8 38%,#0a1d5c 80%);box-shadow:0 0 120px 20px rgba(76,92,255,.35)}
 .ring{position:absolute;width:min(58vw,720px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.75)}
 .ring.r2{width:min(78vw,980px);border-color:rgba(255,255,255,.16)}
@@ -235,6 +238,11 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
 @media(max-width:800px){.chan{grid-template-columns:50px 1fr}.chan span{grid-column:2}.btn-red{margin-left:0}}
 /* sem movimento */
 .reduce .work{height:auto}.reduce .h-track{overflow-x:auto}
+
+/* textura do banner */
+.trama-bloco{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.trama-hero{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -635,5 +643,6 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
 </script>
+<script src="trama.js"></script>
 </body>
 </html>
