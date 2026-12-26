@@ -8,14 +8,14 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vinicius · YouTube Video Editor">
 <meta property="og:description" content="Retention-focused editing for gaming and content creators. 60M+ views on videos I edited.">
-<meta property="og:image" content="https://vinyedits.com/og-card-v2.jpg">
+<meta property="og:image" content="https://vinyedits.com/og-card-v3.jpg">
 <meta property="og:url" content="https://vinyedits.com/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vinicius · YouTube Video Editor">
 <meta name="twitter:description" content="Retention-focused editing for gaming and content creators. 60M+ views on videos I edited.">
-<meta name="twitter:image" content="https://vinyedits.com/og-card-v2.jpg">
+<meta name="twitter:image" content="https://vinyedits.com/og-card-v3.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -93,38 +93,26 @@ section{position:relative}
 .statement .w{display:inline-block;margin-right:.24em}
 .statement .w.a{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--hi);letter-spacing:0}
 
-/* trabalho horizontal */
-.work{height:100vh;overflow:hidden;display:flex;align-items:center}
-.h-track{display:flex;align-items:center;gap:6vw;padding:0 6vw;will-change:transform}
-.h-intro{flex:0 0 38vw}
-.h-intro h2,.big-title{font-weight:700;text-transform:uppercase;font-size:clamp(70px,14vw,240px);line-height:.85;letter-spacing:-.05em}
-.h-intro p{margin-top:26px;max-width:22em;opacity:.7;line-height:1.5}
-.vcard{flex:0 0 50vw;position:relative;display:block}
+/* grade GTA 6 */
+.work{padding:14vh 3vw 8vh}
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:6vh}
+.work-head p{max-width:24em;opacity:.7;line-height:1.5}
+.work-grid{display:grid;grid-template-columns:2.4fr 1fr 1fr;gap:1.6vw}
+.work-grid .feature{grid-column:1;grid-row:1/span 2}
+/* Minecraft: espelhado, o destaque fica por último, à direita */
+.work-grid.flip{grid-template-columns:1fr 2.4fr}
+.work-grid.flip .vcard{grid-column:1}.work-grid.flip .feature{grid-column:2}
+.vcard{position:relative;display:flex;flex-direction:column;min-width:0}
 .vcard .thumb,.short .thumb{position:relative;overflow:hidden;border-radius:4px;background:var(--panel)}
 .vcard .thumb{aspect-ratio:16/9}
-.vcard .thumb img{width:100%;height:100%;object-fit:cover}
-.idx{position:absolute;top:16px;left:18px;z-index:2;font:500 12px var(--mono);letter-spacing:.14em}
-.cap{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:18px}
-.cap h3{font-weight:500;font-size:clamp(18px,1.7vw,28px);letter-spacing:-.02em}
-.h-outro{flex:0 0 26vw}
-.h-outro p{font-family:var(--serif);font-style:italic;font-size:clamp(34px,4vw,64px);line-height:1;color:var(--hi)}
-.h-prog{position:absolute;left:6vw;right:6vw;bottom:5vh;height:1px;background:rgba(255,255,255,.2)}
-.h-prog i{display:block;height:100%;background:var(--hi);transform-origin:0 50%;transform:scaleX(0)}
+.vcard .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vcard.feature .thumb{flex:1;aspect-ratio:auto}
+.idx{position:absolute;top:12px;left:14px;z-index:2;font:500 12px var(--mono);letter-spacing:.14em}
+.cap{height:66px;padding-top:12px;overflow:hidden}
+.cap h3{font-weight:500;font-size:clamp(13px,1.15vw,20px);line-height:1.3;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cap .mono{display:block;margin-top:5px;font-size:10px;opacity:.55}
+.vcard.feature h3{font-size:clamp(17px,1.6vw,28px)}
 
-/* colagem minecraft */
-.collage{height:max(66vw,520px);margin-top:6vh}
-.big-word{position:absolute;top:2%;left:0;white-space:nowrap;font-weight:700;font-size:28vw;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);pointer-events:none}
-.col{position:absolute}
-.col .thumb{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:16/9;background:var(--panel)}
-.col .thumb img{width:100%;height:100%;object-fit:cover;}
-.col .mono{display:block;margin-bottom:12px}
-.col h3{margin-top:14px;font-weight:500;font-size:clamp(18px,1.6vw,26px);letter-spacing:-.02em}
-.c1{left:6vw;top:7vw;width:38vw}
-.c2{left:56vw;top:29vw;width:38vw}
-.c3{left:14vw;top:51vw;width:38vw}
-.note{position:absolute;left:58vw;top:6%;width:24vw;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,42px);line-height:1.05}
-.note b{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;display:block;font-size:12px;margin-top:18px;letter-spacing:.12em;font-family:var(--mono);color:var(--mu)}
-.dot-title{position:absolute;right:4vw;bottom:4%;text-align:right}
 .big-title.sm{font-size:clamp(60px,10vw,170px)}
 
 /* shorts */
@@ -137,7 +125,19 @@ section{position:relative}
 .short h4{margin-top:12px;font-weight:500;font-size:15px;white-space:normal;letter-spacing:-.01em}
 .short .mono{font-size:10px;opacity:.55;display:block;margin-top:4px;white-space:normal}
 .play{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:13px;color:#fff;transform:scale(.6);opacity:0;transition:.4s cubic-bezier(.2,.9,.2,1);z-index:2}
-.vcard:hover .play,.short:hover .play,.col:hover .play{transform:scale(1);opacity:1}
+.vcard:hover .play,.short:hover .play{transform:scale(1);opacity:1}
+
+/* canais / clientes */
+.partners{padding:12vh 3vw 16vh}
+.partners-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:6vh}
+.cli-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.cli{display:flex;align-items:center;gap:1.4vw;padding:26px;border:1px solid rgba(255,255,255,.18);border-radius:4px;background:rgba(2,6,17,.45);transition:border-color .3s,background .3s}
+.cli:hover{border-color:var(--hi);background:rgba(2,6,17,.7)}
+.cli img{width:clamp(56px,6vw,96px);height:auto;border-radius:50%;flex:none}
+.cli div{min-width:0;flex:1}.cli h3{font-weight:700;font-size:clamp(20px,2.2vw,36px);letter-spacing:-.02em}
+.cli span{display:block;margin-top:6px;color:var(--mu);font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.cli b{align-self:flex-start;font-weight:400}
+@media(max-width:800px){.partners{padding:8vh 5vw 10vh}.cli-row{grid-template-columns:1fr;gap:12px}.cli{gap:16px;padding:18px}}
 
 /* sobre */
 .about{padding:20vh 3vw;display:grid;grid-template-columns:5fr 6fr;gap:6vw;align-items:start}
@@ -176,16 +176,26 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
 .mag{display:inline-block;will-change:transform}
 
 @media(max-width:800px){
-  .work{height:auto;display:block;padding:12vh 0}
-  .h-track{flex-direction:column;align-items:stretch;padding:0 5vw;gap:7vh}
-  .h-intro,.vcard,.h-outro{flex:none;width:100%}
-  .h-prog{display:none}
-  .collage{height:auto;padding:0 5vw;display:grid;gap:8vh;margin-top:8vh}
-  .col,.note,.dot-title{position:static;width:100%!important}
-  .big-word{display:none}
+  .work{padding:10vh 5vw 4vh}
+  .work-grid,.work-grid.flip{grid-template-columns:1fr;gap:2vh}
+  .work-grid .vcard,.work-grid.flip .vcard{grid-column:1;grid-row:auto}
+  .vcard.feature .thumb{flex:none;aspect-ratio:16/9}
+  .cap{height:auto;padding-bottom:12px}.cap h3{font-size:16px}
   .about{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
 }
+
+/* hero: botões, status e faixa de thumbs */
+.hero{padding-bottom:calc(5vh + 44px)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.hero-cta a{padding:13px 22px;border-radius:4px;font-weight:700;font-size:14px;border:1px solid var(--red);background:var(--red);color:#fff;transition:background .3s,border-color .3s}
+.hero-cta a:hover{background:var(--hi);border-color:var(--hi)}
+.hero-cta a.ghost{background:rgba(2,6,17,.45);border-color:rgba(255,255,255,.55)}
+.hero-cta a.ghost:hover{border-color:#fff;background:rgba(2,6,17,.7)}
+.avail{display:inline-flex;align-items:center;gap:9px;margin-left:8px;font-size:11px;color:#fff;text-shadow:0 2px 12px rgba(2,6,17,.9)}
+.avail i{width:9px;height:9px;border-radius:50%;background:#5fd26a;box-shadow:0 0 0 4px rgba(95,210,106,.25)}
+.hero .scrollhint{bottom:calc(5vh + 44px)}
+@media(max-width:800px){.avail{margin-left:0;width:100%}.hero .scrollhint{display:none}.hero-cta a{padding:12px 18px}}
 
 /* modal de vídeo */
 .modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(2,6,17,.92);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
@@ -226,6 +236,7 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
 .quote small{display:block;color:var(--mu);font-size:15px;line-height:1.5}
 .quote .mono{display:block;margin-top:12px;color:var(--hi);font-size:11px}
 .chan{display:grid;grid-template-columns:70px 1fr auto;gap:2vw;align-items:center;padding:28px 0;border-top:1px solid rgba(255,255,255,.14);transition:padding .4s,background .4s}
+.chan i img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .chan:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
 .chan:hover{padding-left:20px;background:rgba(255,255,255,.03)}
 .chan i{width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:700 22px 'IBM Plex Sans';font-style:normal}
@@ -237,11 +248,7 @@ footer{display:flex;justify-content:space-between;margin-top:14vh;opacity:.7}
 .reduce .clients:target{visibility:visible;clip-path:none}.reduce .rv{opacity:1;transform:none}
 @media(max-width:800px){.chan{grid-template-columns:50px 1fr}.chan span{grid-column:2}.btn-red{margin-left:0}}
 /* sem movimento */
-.reduce .work{height:auto}.reduce .h-track{overflow-x:auto}
 
-/* textura do banner */
-.trama-bloco{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.trama-hero{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;z-index:1}
 </style>
 </head>
@@ -254,6 +261,7 @@ main{position:relative;z-index:1}
     <li><a href="#work">GTA 6</a></li>
     <li><a href="#minecraft">Minecraft</a></li>
     <li><a href="#shorts">Shorts</a></li>
+    <li><a href="#channels">Clients</a></li>
     <li><a href="#clients">Feedbacks</a></li>
     <li><a href="#about">Profile</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -291,6 +299,11 @@ main{position:relative;z-index:1}
       <span class="line"><span>content creators,</span></span>
       <span class="line"><span><em>built to keep people watching.</em></span></span>
     </h1>
+    <div class="hero-cta">
+      <a href="#work">See my work ↓</a>
+      <a class="ghost" href="#contact">Get in touch</a>
+      <span class="avail mono"><i></i>Available for new projects</span>
+    </div>
   </div>
   <div class="scrollhint mono"><span>Scroll</span><i></i></div>
 </section>
@@ -303,48 +316,54 @@ main{position:relative;z-index:1}
 
 <!-- GTA 6 (horizontal) -->
 <section class="work" id="work" data-bg="#08183c" data-fg="#ffffff">
-  <div class="h-track">
-    <div class="h-intro">
-      <span class="mono dim">01 — Selected work</span>
-      <h2 style="margin-top:2vh">GTA<br>6</h2>
-      <p>Long-form edits for DeseskoToo. Rhythm, humor and motion built around every beat of the story.</p>
-    </div>
+  <div class="work-head">
+    <div><span class="mono dim">01 — Selected work</span><h2 class="big-title sm" style="margin-top:2vh">GTA 6</h2></div>
+    <p>Edits for CupppaJoe5, DeseskoToo and Pure GTA. Rhythm, humor and motion built around every beat of the story.</p>
+  </div>
+  <div class="work-grid">
+    <a class="vcard feature" href="https://www.youtube.com/watch?v=JfTAVVcwBwE" target="_blank" rel="noopener">
+      <div class="thumb"><span class="idx">01</span><img src="https://i.ytimg.com/vi/JfTAVVcwBwE/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
+      <div class="cap"><h3>GTA 6, But Every Heist I'm a Famous Criminal</h3></div>
+    </a>
     <a class="vcard" href="https://www.youtube.com/watch?v=4KdqP6Ep2QA" target="_blank" rel="noopener">
-      <div class="thumb"><span class="idx">01</span><img src="https://i.ytimg.com/vi/4KdqP6Ep2QA/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
+      <div class="thumb"><span class="idx">02</span><img src="https://i.ytimg.com/vi/4KdqP6Ep2QA/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
       <div class="cap"><h3>I Built GTA 6's Safest Base</h3></div>
     </a>
     <a class="vcard" href="https://www.youtube.com/watch?v=4OwWe9xzWD8" target="_blank" rel="noopener">
-      <div class="thumb"><span class="idx">02</span><img src="https://i.ytimg.com/vi/4OwWe9xzWD8/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
+      <div class="thumb"><span class="idx">03</span><img src="https://i.ytimg.com/vi/4OwWe9xzWD8/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
       <div class="cap"><h3>I Tried to Escape GTA 6</h3></div>
     </a>
     <a class="vcard" href="https://www.youtube.com/watch?v=85oXD70klXA" target="_blank" rel="noopener">
-      <div class="thumb"><span class="idx">03</span><img src="https://i.ytimg.com/vi/85oXD70klXA/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
+      <div class="thumb"><span class="idx">04</span><img src="https://i.ytimg.com/vi/85oXD70klXA/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
       <div class="cap"><h3>I Took Down The Prison as a STEALTH SNIPER in GTA 6</h3></div>
     </a>
-    <div class="h-outro"><p>next stop: Minecraft →</p></div>
+    <a class="vcard" href="https://www.youtube.com/watch?v=sFCbl_QbwEg" target="_blank" rel="noopener">
+      <div class="thumb"><span class="idx">05</span><img src="https://i.ytimg.com/vi/sFCbl_QbwEg/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
+      <div class="cap"><h3>I Raised The Entire Ocean in GTA 6</h3></div>
+    </a>
   </div>
-  <div class="h-prog"><i></i></div>
 </section>
 
-<!-- MINECRAFT (colagem com parallax) -->
-<section class="collage" id="minecraft" data-bg="#06130d" data-fg="#ffffff">
-  <div class="big-word">MINECRAFT</div>
-  <div class="note"><span>Re-edits and trials made to hold attention.</span><b>02 — Minecraft</b></div>
-  <a class="col c1" href="https://www.youtube.com/watch?v=QTziNXUnM3o" target="_blank" rel="noopener" data-speed=".35" data-clip>
-    <span class="mono dim">Re-edit sample</span>
-    <div class="thumb"><img src="https://i.ytimg.com/vi/QTziNXUnM3o/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
-    <h3>Dash's Minecraft Intro</h3>
-  </a>
-  <a class="col c2" href="https://www.youtube.com/watch?v=mnUWAeqfC68" target="_blank" rel="noopener" data-speed=".35" data-clip>
-    <span class="mono dim">Re-edit · Editing trial</span>
-    <div class="thumb"><img src="https://i.ytimg.com/vi/mnUWAeqfC68/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
-    <h3>EYstreem's Minecraft Intro</h3>
-  </a>
-  <a class="col c3" href="https://www.youtube.com/watch?v=LgpIgVX7mXg" target="_blank" rel="noopener" data-speed=".35" data-clip>
-    <span class="mono dim">Re-edit sample</span>
-    <div class="thumb"><img src="https://i.ytimg.com/vi/LgpIgVX7mXg/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
-    <h3>EYstreem Scaring Fans</h3>
-  </a>
+<!-- MINECRAFT -->
+<section class="work" id="minecraft" data-bg="#06130d" data-fg="#ffffff">
+  <div class="work-head">
+    <div><span class="mono dim">02 — Selected work</span><h2 class="big-title sm" style="margin-top:2vh">Minecraft</h2></div>
+    <p>Re-edits and trials made to hold attention.</p>
+  </div>
+  <div class="work-grid flip">
+    <a class="vcard" href="https://www.youtube.com/watch?v=mnUWAeqfC68" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://i.ytimg.com/vi/mnUWAeqfC68/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
+      <div class="cap"><h3>EYstreem's Minecraft Intro</h3><span class="mono">Re-edit · Editing trial</span></div>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/watch?v=LgpIgVX7mXg" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://i.ytimg.com/vi/LgpIgVX7mXg/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
+      <div class="cap"><h3>EYstreem Scaring Fans</h3><span class="mono">Re-edit sample</span></div>
+    </a>
+    <a class="vcard feature" href="https://www.youtube.com/watch?v=QTziNXUnM3o" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://i.ytimg.com/vi/QTziNXUnM3o/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"><span class="play">▶</span></div>
+      <div class="cap"><h3>Dash's Minecraft Intro</h3><span class="mono">Re-edit sample</span></div>
+    </a>
+  </div>
 </section>
 
 <!-- SHORTS (marquees em sentidos opostos) -->
@@ -357,6 +376,19 @@ main{position:relative;z-index:1}
     <a class="short" href="https://www.youtube.com/shorts/cT9pDtTRU4M" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/cT9pDtTRU4M/hqdefault.jpg" alt=""><span class="play">▶</span></div><h4>Guns vs Boss</h4><span class="mono">Minecraft Short · Sample</span></a>
     <a class="short" href="https://www.youtube.com/shorts/AbPbR9QSeHc" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/AbPbR9QSeHc/hqdefault.jpg" alt=""><span class="play">▶</span></div><h4>Every Horror Mod vs Guy with Guns</h4><span class="mono">Re-edit of a Dash video</span></a>
     <a class="short" href="https://www.youtube.com/shorts/_-WWp9Hn7AY" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/_-WWp9Hn7AY/hqdefault.jpg" alt=""><span class="play">▶</span></div><h4>Guns vs Ender Dragon</h4><span class="mono">Trial for imKaiL00L</span></a>
+  </div>
+</section>
+
+<!-- CANAIS / CLIENTES -->
+<section class="partners" id="channels" data-bg="#08183c" data-fg="#ffffff">
+  <div class="partners-head">
+    <h2 class="big-title sm">Clients</h2>
+    <span class="mono dim">Channels I've worked with</span>
+  </div>
+  <div class="cli-row">
+    <a class="cli" href="https://www.youtube.com/@CupppaJoe5" target="_blank" rel="noopener"><img src="assets/ch-cupppajoe.jpg" alt="" width="240" height="240"><div><h3>CupppaJoe5</h3><span class="mono">@CupppaJoe5</span></div><b>↗</b></a>
+    <a class="cli" href="https://www.youtube.com/@ItsPureGTA/videos" target="_blank" rel="noopener"><img src="assets/ch-puregta.jpg" alt="" width="240" height="240"><div><h3>Pure GTA</h3><span class="mono">@ItsPureGTA</span></div><b>↗</b></a>
+    <a class="cli" href="https://www.youtube.com/@DeseskoGTA" target="_blank" rel="noopener"><img src="assets/ch-desesko.jpg" alt="" width="240" height="240"><div><h3>DeseskoToo</h3><span class="mono">@DeseskoGTA</span></div><b>↗</b></a>
   </div>
 </section>
 
@@ -388,13 +420,15 @@ main{position:relative;z-index:1}
       <li><a href="https://discord.com/users/1017388526033190942" target="_blank" rel="noopener"><span class="lk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord · viny_drumond</span><span>↗</span></a></li>
       <li><a href="mailto:contact@vinyedits.com"><span class="lk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg>contact@vinyedits.com</span><span>↗</span></a></li>
     </ul>
-    <form onsubmit="return false">
-      <label><span class="mono">Name</span><input type="text"></label>
-      <label><span class="mono">Your e-mail</span><input type="email"></label>
+    <form id="contact-form">
+      <label><span class="mono">Name</span><input id="cf-name" type="text" required autocomplete="name"></label>
+      <label><span class="mono">Your e-mail</span><input id="cf-email" type="email" required autocomplete="email"></label>
       <label><span class="mono">Project type</span>
-        <select><option>Long-form video (YouTube)</option><option>Short-form (Reels/Shorts)</option><option>Motion graphics</option><option>Other</option></select></label>
-      <label><span class="mono">Message</span><textarea></textarea></label>
+        <select id="cf-type"><option>Long-form video (YouTube)</option><option>Short-form (Reels/Shorts)</option><option>Motion graphics</option><option>Other</option></select></label>
+      <label><span class="mono">Message</span><textarea id="cf-msg" required maxlength="250"></textarea></label>
+      <input id="cf-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <button class="send mag" type="submit">✉ Send message</button>
+      <p id="cf-status" role="status"></p>
     </form>
   </div>
   <footer class="mono"><span>© 2026 Vinicius. All rights reserved.</span><a href="#top" class="totop">↑ Back to top</a></footer>
@@ -429,6 +463,9 @@ main{position:relative;z-index:1}
     </div>
     <div class="cl-panel" data-panel="ch" hidden>
       <div>
+        <a class="chan rv" href="https://www.youtube.com/@CupppaJoe5" target="_blank" rel="noopener"><i><img src="assets/ch-cupppajoe.jpg" alt=""></i><h3>CupppaJoe5</h3><span>GTA 6</span></a>
+        <a class="chan rv" href="https://www.youtube.com/@ItsPureGTA/videos" target="_blank" rel="noopener"><i><img src="assets/ch-puregta.jpg" alt=""></i><h3>Pure GTA</h3><span>GTA 6</span></a>
+        <a class="chan rv" href="https://www.youtube.com/@DeseskoGTA" target="_blank" rel="noopener"><i><img src="assets/ch-desesko.jpg" alt=""></i><h3>DeseskoToo</h3><span>GTA 6</span></a>
         <div class="chan rv"><i>Z</i><h3>ZONA ANIMAL SELVAGEM</h3><span>621K subscribers</span></div>
         <div class="chan rv"><i>I</i><h3>Instinto Feroz</h3><span>110K subscribers</span></div>
         <div class="chan rv"><i>B</i><h3>Bello Mundo - EN</h3><span>97.5K subscribers</span></div>
@@ -445,6 +482,23 @@ main{position:relative;z-index:1}
   <a class="myt" target="_blank" rel="noopener" href="#">Watch on YouTube ↗</a>
 </div>
 
+<script>
+// formulário de contato: mesmo Worker do Cloudflare do portfólio antigo
+document.getElementById('contact-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const g = id => document.getElementById('cf-' + id).value, st = document.getElementById('cf-status'), b = e.target.querySelector('.send');
+  const d = { name: g('name'), email: g('email'), type: g('type'), message: g('msg'), website: g('website') };
+  b.disabled = true; st.textContent = 'Sending…';
+  try {
+    const r = await fetch('https://viny-contact.viniciusmdrumond.workers.dev', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    if (!(await r.json()).ok) throw 0;
+    st.textContent = '✓ Message sent! I will reply to ' + d.email + ' soon.'; e.target.reset();
+  } catch (_) {
+    st.textContent = 'Could not send automatically. Opening your e-mail app instead…';
+    location.href = 'mailto:contact@vinyedits.com?subject=' + encodeURIComponent('Project: ' + d.type + ' — ' + d.name) + '&body=' + encodeURIComponent('Name: ' + d.name + '\nE-mail: ' + d.email + '\n\n' + d.message);
+  } finally { b.disabled = false; }
+});
+</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -465,7 +519,7 @@ main{position:relative;z-index:1}
     if (window.__lenis) window.__lenis.start(); else document.body.style.overflow = '';
   };
   document.addEventListener('click', e => {
-    const a = e.target.closest('a.vcard, a.col, a.short');
+    const a = e.target.closest('a.vcard, a.short');
     if (a) { e.preventDefault(); openVideo(a); }
     else if (e.target === modal || e.target.closest('.mclose')) closeVideo();
   });
@@ -547,6 +601,7 @@ main{position:relative;z-index:1}
   intro.from('.bgvid', { scale: 1.08, duration: 2, ease: 'power3.out' }, 0)
     .from('.hero .line > span', { yPercent: 115, duration: 1.1, stagger: .1, ease: 'expo.out' }, .1)
     .from('.hero .tag', { y: 20, opacity: 0, duration: .8, ease: 'power3.out' }, .1)
+    .from('.hero-cta', { y: 24, opacity: 0, duration: .9, ease: 'power3.out' }, .45)
     .from('nav', { yPercent: -100, duration: .8, ease: 'expo.out' }, .1);
 
   (function () {
@@ -581,33 +636,7 @@ main{position:relative;z-index:1}
   gsap.fromTo('.recent h2', { xPercent: 45 }, { xPercent: -55, ease: 'none', scrollTrigger: { trigger: '.recent', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   const mm = gsap.matchMedia();
-  // trabalho: rolagem horizontal presa
-  mm.add('(min-width: 801px)', () => {
-    const track = document.querySelector('.h-track');
-    const dist = () => track.scrollWidth - innerWidth;
-    const hx = gsap.to(track, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.work', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: s => gsap.set('.h-prog i', { scaleX: s.progress }) } });
-    gsap.utils.toArray('.vcard').forEach(card => {
-      gsap.fromTo(card, { scale: .86, opacity: .4 }, { scale: 1, opacity: 1, ease: 'none',
-        scrollTrigger: { trigger: card, containerAnimation: hx, start: 'left 95%', end: 'left 55%', scrub: true } });
-    });
-    gsap.from('.h-intro h2', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.work', start: 'top 70%' } });
-  });
-
-  // colagem: cada item sobe numa velocidade diferente
-  mm.add('(min-width: 801px)', () => {
-    gsap.utils.toArray('.col').forEach(el => {
-      gsap.to(el, { y: () => -parseFloat(el.dataset.speed) * innerHeight * .7, ease: 'none',
-        scrollTrigger: { trigger: '.collage', start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
-    gsap.to('.note', { y: () => -innerHeight * .4, ease: 'none', scrollTrigger: { trigger: '.collage', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.big-word', { xPercent: 8 }, { xPercent: -42, ease: 'none', scrollTrigger: { trigger: '.collage', start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
-  gsap.utils.toArray('[data-clip]').forEach(el => {
-    const th = el.querySelector('.thumb');
-    gsap.fromTo(th, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
-  });
+  gsap.utils.toArray('.work-grid').forEach(g => gsap.from(g.children, { y: 70, opacity: 0, duration: 1.1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: g, start: 'top 85%' } }));
 
   // cor de fundo troca entre seções
   document.querySelectorAll('[data-bg]').forEach(sec => {
@@ -643,6 +672,5 @@ main{position:relative;z-index:1}
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
 </script>
-<script src="trama.js"></script>
 </body>
 </html>
